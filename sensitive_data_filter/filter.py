@@ -11,9 +11,7 @@ class SensitiveDataHandler(logging.Filter):
         r"(?P<private_key>-----BEGIN RSA PRIVATE KEY-----.*?"
         r"-----END RSA PRIVATE KEY-----)"
     )
-
     PRIVATE_KEY_INITIAL_SEARCH = "PRIVATE KEY-----"
-    THE_SMALLEST_LENGTH_TO_SEARCH = 1024
 
     def __init__(self):
         super().__init__()
@@ -22,7 +20,7 @@ class SensitiveDataHandler(logging.Filter):
         if not string_:
             return True
 
-        if len(string_) > self.THE_SMALLEST_LENGTH_TO_SEARCH:
+        if len(string_) > 1024:
             if self.PRIVATE_KEY_INITIAL_SEARCH in string_:
                 return True
 
