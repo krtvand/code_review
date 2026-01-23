@@ -6,6 +6,7 @@ import sentry_sdk
 
 LOGGER = logging.getLogger(__name__)
 
+
 class SensitiveDataHandler(logging.Filter):
     REPLACE_PRIVATE_DATA_WITH = '-----HIDDEN_DATA-----'
     PRIVATE_KEY_PATTERN = (
