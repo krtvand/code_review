@@ -39,7 +39,7 @@ class SensitiveDataHandler(logging.Filter):
         return string_
 
     def hide_password(self, string_):
-        if 'password=' in string_:
+        if 'password' in string_:
             return ''
         return string_
 
